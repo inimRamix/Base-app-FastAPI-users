@@ -1,7 +1,6 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Annotated
 
 from fastapi import Depends
-from sqlalchemy.sql.annotation import Annotated
 
 from core.authentication.user_manager import UserManager
 from api.dependencies.authentication.users import get_users_db
@@ -13,7 +12,7 @@ if TYPE_CHECKING:
 
 async def get_user_manager(
     users_db: Annotated[
-        SQLAlchemyUserDatabase,
+        "SQLAlchemyUserDatabase",
         Depends(get_users_db),
     ],
 ):
