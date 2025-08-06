@@ -1,3 +1,8 @@
+version: '3'
+
+volumes:
+  pg_data:
+
 services:
 
   pg:
@@ -8,17 +13,28 @@ services:
       POSTGRES_PASSWORD: myPassword
     ports:
       - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
 
-  adminer:
-    image: adminer
-    ports:
-      - "8080:8080"
+#  adminer:
+#    image: adminer
+#    ports:
+#      - "8080:8080"
+#
+#  pgadmin:
+#    image: dpage/pgadmin4
+#    environment:
+#      PGADMIN_DEFAULT_EMAIL: admin@admin.org
+#      PGADMIN_DEFAULT_PASSWORD: admin
+#      PGADMIN_CONFIG_SERVER_MODE: "False"
+#    ports:
+#      - "5050:80"
 
-  pgadmin:
-    image: dpage/pgadmin4
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.org
-      PGADMIN_DEFAULT_PASSWORD: admin
-      PGADMIN_CONFIG_SERVER_MODE: "False"
+  backend:
+    build: ./fastapi-app
+    env_file:
+      - ./fastapi-app/.env
+    depends_on:
+      - pg
     ports:
-      - "5050:80"
+      - "8000:8000"
